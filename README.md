@@ -1,34 +1,38 @@
 # Hypothesis Evaluator
 
-> Turn an early scientific idea into an evidence-aware research direction.
+**[Open the live application](https://hypothesis-evaluator.vercel.app)** · **[API health](https://hypothesis-evaluator-api.onrender.com/api/health)**
 
-Hypothesis Evaluator is a research-steering application for stress-testing a scientific hypothesis before committing to a project. It maps the nearby literature, identifies overlap and contradiction, scores practical feasibility and likely impact, then proposes and ranks more defensible variants.
+Hypothesis Evaluator is a research-steering workspace for pressure-testing an early scientific idea before a team commits to it. It retrieves nearby literature, separates novelty from saturation, surfaces contradiction risk, scores feasibility and impact, and ranks clearer hypothesis variants.
 
 ## What it does
 
-1. Accepts a plain-language hypothesis.
-2. Parses the claim, target context, mechanism, and proposed outcome.
-3. Retrieves and maps relevant literature using Semantic Scholar and OpenAlex.
-4. Scores novelty, saturation, conflict risk, feasibility, evidence quality, and six impact dimensions.
-5. Generates alternative formulations and selects a Pareto frontier of promising directions.
-6. Presents the result as an explorable scorecard, evidence map, gap analysis, and recommendation.
+- Breaks a plain-language hypothesis into its claim, mechanism, context, and expected outcome.
+- Searches Semantic Scholar and OpenAlex, then maps nearby evidence and gaps.
+- Scores novelty, conflict risk, feasibility, evidence quality, and six impact dimensions.
+- Produces alternative formulations and a Pareto-ranked shortlist instead of a single opaque verdict.
+- Keeps the interface explorable with bundled demonstration data when the live AI workflow is unavailable.
 
-The web client has a bundled demonstration state, so it remains explorable when the live API is unavailable. Live evaluations require an OpenAI API key.
+```mermaid
+flowchart LR
+  H[Research hypothesis] --> P[Claim parser]
+  P --> L[Literature cartographer]
+  L --> S[Specialist scorers]
+  S --> V[Variant generator]
+  V --> R[Re-score and Pareto rank]
+  R --> UI[Evidence map and scorecard]
+```
 
 ## Architecture
 
-```text
-Hypothesis → parser → literature cartographer → specialist scorers
-           → variant generator → re-scorer → Pareto curator → scorecard
-```
-
-- `backend/` — FastAPI service and the multi-agent evaluation pipeline.
-- `frontend/` — Next.js interface for entering hypotheses and exploring recommendations.
-- `backend/tools/` — Semantic Scholar and OpenAlex integrations with local caching.
+| Layer | Technology | Responsibility |
+| --- | --- | --- |
+| Web client | Next.js, React, TypeScript | Input, scorecards, evidence map, and recommendation views. |
+| API | FastAPI, Uvicorn | `POST /api/run` and `GET /api/health`. |
+| Evaluation pipeline | Python, LangGraph, OpenAI | Structured analysis, scoring, and hypothesis variants. |
+| Evidence sources | Semantic Scholar, OpenAlex | Literature discovery with local caching. |
+| Hosting | Vercel + Render | Static/Next frontend and public FastAPI service. |
 
 ## Run locally
-
-Start the API from the project root:
 
 ```bash
 python -m venv .venv
@@ -37,7 +41,7 @@ python -m pip install -r requirements.txt
 uvicorn backend.api:app --reload --port 8000
 ```
 
-In a second terminal, start the client:
+In another terminal:
 
 ```bash
 cd frontend
@@ -45,30 +49,33 @@ corepack pnpm install --frozen-lockfile
 pnpm dev
 ```
 
-Create `frontend/.env.local` when the API is not at the default address:
+Set `NEXT_PUBLIC_API_BASE=http://localhost:8000` in `frontend/.env.local` when needed.
 
-```dotenv
-NEXT_PUBLIC_API_BASE=http://localhost:8000
-```
+## Configuration and data handling
 
-## Configuration
-
-| Variable | Where | Purpose |
+| Variable | Used by | Purpose |
 | --- | --- | --- |
-| `OPENAI_API_KEY` | API | Enables live agent evaluations. |
-| `SEMANTIC_SCHOLAR_KEY` | API, optional | Raises literature API capacity. |
-| `OPENALEX_EMAIL` | API, optional | Identifies OpenAlex requests. |
-| `NEXT_PUBLIC_API_BASE` | web client | Base URL for the deployed API. |
-| `FRONTEND_ORIGIN` | API | Comma-separated origins allowed by CORS. |
+| `OPENAI_API_KEY` | API | Enables live AI-assisted evaluations. |
+| `SEMANTIC_SCHOLAR_KEY` | API | Optional higher-capacity literature access. |
+| `OPENALEX_EMAIL` | API | Optional OpenAlex identification. |
+| `NEXT_PUBLIC_API_BASE` | Vercel build | Public API base URL. |
+| `FRONTEND_ORIGIN` | Render API | Allowed Vercel origin(s), comma-separated. |
 
-## Deploy
+No provider key is committed to this repository. The deployed API health endpoint is public, but a live model-backed evaluation requires the service owner to configure `OPENAI_API_KEY` in Render.
 
-- Deploy `frontend/` to Vercel. The included `frontend/vercel.json` uses Next.js and pnpm.
-- Deploy the FastAPI service to Render with `render.yaml`.
-- Set `NEXT_PUBLIC_API_BASE` in Vercel to the Render service URL, and set `FRONTEND_ORIGIN` in Render to the Vercel URL.
+## Deployment
 
-The API health check is available at `GET /api/health`; evaluations are submitted to `POST /api/run`.
+- **Frontend:** [Vercel](https://hypothesis-evaluator.vercel.app), built from `frontend/` with pnpm and Next.js.
+- **Backend:** [Render](https://hypothesis-evaluator-api.onrender.com/api/health), built from `requirements.txt` and started with Uvicorn.
+- **CORS:** the Render service accepts the production Vercel origin through `FRONTEND_ORIGIN`.
 
-## Scope
+## Scope and limitations
 
-Hypothesis Evaluator supports research prioritization, not scientific proof. Its scores should guide investigation and be checked against the cited evidence before decisions are made.
+This is a prioritization and review aid, not proof that a hypothesis is true. Scores and generated variants must be checked against the linked evidence, study design, and domain expertise. Literature APIs and model providers can be unavailable or rate-limited; the client’s demonstration state is intentionally separate from a live evaluation.
+
+## Repository map
+
+- `backend/` — FastAPI service, agents, tools, and evaluation logic.
+- `frontend/` — Next.js interface and Vercel configuration.
+- `tests/` — backend test coverage.
+- `render.yaml` — reproducible Render service declaration.
