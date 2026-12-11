@@ -47,16 +47,19 @@ function Hero({ isRunning }: { isRunning: boolean }) {
     <div className="min-h-screen flex flex-col">
       <div className="flex-1 grid grid-cols-12 gap-10 px-10 sm:px-16 py-16 items-center">
         <div className="col-span-6 flex flex-col items-start justify-center">
-          <h1 className="display-tight text-[128px] xl:text-[176px] leading-[0.88] text-[color:var(--color-ink)]">
-            Q-H8R
+          <p className="text-mono text-[11px] uppercase tracking-[0.18em] text-[color:var(--color-muted)]">
+            Research triage, before the work begins
+          </p>
+          <h1 className="display-tight mt-4 text-[68px] xl:text-[96px] leading-[0.88] text-[color:var(--color-ink)]">
+            Hypothesis<br />Evaluator
           </h1>
           <h2 className="heading mt-10 text-[28px] xl:text-[34px] text-[color:var(--color-ink)] leading-[1.12] max-w-[620px]">
-            Quantitative idea-hating for AI-generated science.
+            Stress-test a scientific idea before you commit to it.
           </h2>
           <p className="mt-5 text-[15px] text-[color:var(--color-muted)] leading-[1.6]">
-            Denario writes the paper.
+            Score novelty, evidence, feasibility, and upside.
             <br />
-            Q-H8R decides which hypothesis is worth writing.
+            Find the assumptions worth challenging next.
           </p>
         </div>
 
@@ -156,7 +159,7 @@ function TopNav() {
       <div className="flex items-center gap-2.5">
         <Logo size={20} />
         <span className="text-[color:var(--color-ink)] font-bold text-[14px] tracking-tight">
-          Q-H8R
+          Hypothesis Evaluator
         </span>
       </div>
     </header>

@@ -17,7 +17,7 @@ const plexMono = IBM_Plex_Mono({
 export const metadata: Metadata = {
   title: "Hypothesis Evaluator",
   description:
-    "Paste your hypothesis. We'll analyze it. Brutally. A multi-dimensional reality check across novelty, saturation, conflict, feasibility, and impact.",
+    "Evaluate a scientific hypothesis before you invest in it. Score novelty, saturation, conflict, feasibility, and impact in one evidence-led review.",
 };
 
 export default function RootLayout({
