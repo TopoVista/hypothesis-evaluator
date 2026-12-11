@@ -1,0 +1,50 @@
+{
+  "depth": {
+    "citation_1y": 0.8304029311468926,
+    "forecaster": -0.16222863883097885,
+    "linear_regression": 0.6783092324805341,
+    "mean_baseline": 0.0,
+    "random_baseline": 0.12836484983314797,
+    "single_call": -0.14782715614813674
+  },
+  "disruption": {
+    "citation_1y": -0.5445534066867479,
+    "forecaster": -0.18977521325710742,
+    "linear_regression": 0.3943444004590903,
+    "mean_baseline": 0.0,
+    "random_baseline": 0.05917093826610207,
+    "single_call": -0.1210110159471968
+  },
+  "reach": {
+    "citation_1y": 0.5846873492690664,
+    "forecaster": 0.06401911999316387,
+    "linear_regression": 0.33303670745272534,
+    "mean_baseline": 0.0,
+    "random_baseline": -0.30678531701891,
+    "single_call": -0.011773175848344199
+  },
+  "translation": {
+    "citation_1y": -0.06896938030896813,
+    "forecaster": 0.31092860706115333,
+    "linear_regression": -0.04989423501333024,
+    "mean_baseline": 0.0,
+    "random_baseline": 0.09099018733273864,
+    "single_call": 0.4450002410241618
+  },
+  "velocity": {
+    "citation_1y": 1.0000000000000002,
+    "forecaster": 0.2249723306353155,
+    "linear_regression": 0.9995549621497439,
+    "mean_baseline": 0.0,
+    "random_baseline": 0.09352037408149634,
+    "single_call": 0.18246633107661597
+  },
+  "volume": {
+    "citation_1y": 0.9143112412627807,
+    "forecaster": 0.19910925485818312,
+    "linear_regression": 0.6204671857619578,
+    "mean_baseline": 0.0,
+    "random_baseline": 0.12124582869855398,
+    "single_call": -0.014265042875578022
+  }
+}
